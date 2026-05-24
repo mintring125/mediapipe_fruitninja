@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프루트 닌자 - MediaPipe 웹 파티 에디션</title>
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- MediaPipe Hands JS SDK Load -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="game-container">
+    <!-- 실제 카메라 피드를 보여주며 손 검출을 유도할 비디오 태그 (좌우 반전 처리됨) -->
+    <video id="webcam" autoplay playsinline muted></video>
+    
+    <!-- 게임 렌더링용 메인 캔버스 -->
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+    
+    <!-- 초기 안내 및 카메라 권한 획득 화면 -->
+    <div id="loading-screen" class="overlay-screen active">
+      <div class="glass-panel">
+        <h1 class="glow-text">FRUIT NINJA</h1>
+        <p class="subtitle">웹캠 & 손가락 베기 파티 에디션</p>
+        <div class="status-box">
+          <p id="status-message">카메라 권한을 허용하고 손가락을 준비해 주세요...</p>
+          <div class="loader"></div>
+        </div>
+        <button id="start-btn" class="glow-btn" style="display: none;">게임 시작하기</button>
+        <div class="tips-box">
+          <h3>🎮 플레이 가이드</h3>
+          <ul>
+            <li>웹캠 앞에서 <strong>검지 손가락</strong>을 펴고 휘두르세요.</li>
+            <li>양손 모두 사용 가능하며, 독립적인 검기가 발동합니다.</li>
+            <li>폭탄을 베면 <strong>감점 페널티</strong>가 주어지니 피하세요!</li>
+            <li>짧은 시간 안에 연속으로 베면 <strong>콤보 보너스</strong>가 지급됩니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게임 메인 로직 파일 -->
+  <script src="game.js"></script>
+</body>
+</html>
